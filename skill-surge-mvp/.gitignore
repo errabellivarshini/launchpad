@@ -1,0 +1,15 @@
+db.sqlite
+__pycache__/
+*.pyc
+.env
+.DS_Store
+node_modules/
+dist/
+.venv/
+env/
+venv/
+instance/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/

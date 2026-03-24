@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkillSurge – Career Launchpad</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="module" src="https://unpkg.com/@splinetool/viewer@1.0.91/build/spline-viewer.js"></script>
+<style>
+:root {
+  --bg: #FAFAFB;
+  --surface: #FFFFFF;
+  --text-main: #0B0F19;
+  --text-muted: #64748B;
+  --border: #E2E8F0;
+  --primary: #0F172A;
+  --primary-hover: #1E293B;
+  --accent: #3B82F6;
+  --accent-light: #EFF6FF;
+  --green: #10B981;
+  --green-light: #ECFDF5;
+  --glow: rgba(59, 130, 246, 0.15);
+  --sh-sm: 0 4px 6px -1px rgba(0,0,0,0.05);
+  --sh-md: 0 10px 15px -3px rgba(0,0,0,0.05);
+  --sh-float: 0 20px 25px -5px rgba(0,0,0,0.08);
+  --r-sm: 8px; --r-md: 16px; --r-lg: 24px; --r-pill: 999px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background Gradients */
+.bg-gradient {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+  /* Dot pattern covering the background */
+  background-image: radial-gradient(var(--border) 1px, transparent 0);
+  background-size: 32px 32px;
+}
+
+/* Orbs behind hero */
+.orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.6; z-index: -1; animation: float 10s ease-in-out infinite alternate;}
+.orb-1 { width: 400px; height: 400px; background: rgba(59,130,246,0.3); top: -100px; right: -100px; }
+.orb-2 { width: 300px; height: 300px; background: rgba(167,139,250,0.3); top: 300px; right: 200px; animation-delay: -5s;}
+
+@keyframes float { 0% { transform: translateY(0) scale(1); } 100% { transform: translateY(-30px) scale(1.05); } }
+
+/* NAVBAR */
+.nav-wrapper {
+  position: fixed; top: 1.5rem; left: 0; right: 0;
+  display: flex; justify-content: center; z-index: 100; pointer-events: none;
+  animation: slideDown 0.8s ease backwards;
+}
+@keyframes slideDown { from { transform: translateY(-50px); opacity: 0;} to { transform: none; opacity: 1;} }
+
+nav {
+  pointer-events: auto; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,1); border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+  border-radius: var(--r-pill); padding: 0.5rem 0.6rem 0.5rem 1.8rem;
+  display: flex; align-items: center; gap: 3rem; box-shadow: 0 10px 40px -10px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,1);
+}
+.logo { font-weight: 800; font-size: 1.2rem; color: var(--primary); display:flex; align-items:center; gap:0.6rem; letter-spacing: -0.02em;}
+.logo svg { fill: none; stroke: var(--accent); stroke-width: 2.5; width:24px; height:24px; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { position: relative; color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: var(--transition); display:flex; align-items:center; gap:0.3rem;}
+.nav-links a:hover, .nav-links a.active { color: var(--text-main); }
+.nav-links a::after { content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%) scale(0); width: 4px; height: 4px; border-radius: 50%; background: var(--accent); transition: var(--transition); }
+.nav-links a.active::after { transform: translateX(-50%) scale(1); }
+.nav-cta { padding: 0.7rem 1.4rem; background: var(--primary); color: white; border-radius: var(--r-pill); font-size: 0.95rem; font-weight: 700; text-decoration: none; transition: var(--transition); box-shadow: 0 4px 12px rgba(15,23,42,0.2);}
+.nav-cta:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15,23,42,0.3);}
+
+/* BUTTONS */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  border: none; border-radius: var(--r-pill); font-family: inherit; font-weight: 700; font-size: 1rem;
+  cursor: pointer; transition: var(--transition); text-decoration: none;
+}
+.btn-dark { background: var(--primary); color: #fff; padding: 1rem 2rem; box-shadow: 0 4px 14px rgba(15,23,42,0.15); }
+.btn-dark:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,0.25); }
+.btn-outline { background: white; color: var(--text-main); border: 1.5px solid var(--border); padding: 1rem 2rem; }
+.btn-outline:hover { background: var(--bg); border-color: #CBD5E1; }
+.btn-full { width: 100%; }
+.btn-sm { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
+.btn:active { transform: translateY(1px) !important; box-shadow: none !important;}
+
+/* HERO SECTION */
+#hero {
+  max-width: 1280px; margin: 0 auto; padding: 11rem 2rem 6rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative;
+}
+.hero-content { max-width: 580px; z-index: 10; animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;}
+
+.early-access-pill {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.5rem 1.2rem; border: 1px solid var(--border); border-radius: var(--r-pill);
+  font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 2rem;
+  background: white; box-shadow: var(--sh-sm);
+}
+.early-access-pill span { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 8px var(--accent);}
+.hero-title { font-size: clamp(2.5rem, 5.5vw, 4.5rem); font-weight: 800; line-height: 1.05; margin-bottom: 1.5rem; letter-spacing:-0.04em;}
+.highlight-text {
+  position: relative; display: inline-block; z-index: 1; color: var(--accent); padding: 0 0.2rem;
+}
+.highlight-text::after {
+  content: ''; position: absolute; bottom: 8px; left: 0; right: 0; height: 16px;
+  background: var(--accent-light); z-index: -1; border-radius: 4px; transform: rotate(-1deg);
+}
+.hero-desc { color: var(--text-muted); font-size: 1.15rem; margin-bottom: 2.5rem; line-height: 1.6; font-weight: 500;}
+
+/* HERO FORM */
+.hero-form-box {
+  background: rgba(255,255,255,0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.9); border-radius: var(--r-lg);
+  padding: 2.5rem; box-shadow: var(--sh-float); margin-bottom: 2.5rem; position: relative; z-index: 2;
+}
+.form-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+@media(min-width: 500px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
+select, input[type=text] {
+  width: 100%; padding: 0.9rem 1.2rem; background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: var(--r-md); color: var(--text-main); font-family: inherit; font-size: 1rem; font-weight: 600; outline: none; transition: var(--transition);
+}
+select:focus, input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--glow); background: #fff;}
+select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 16px; padding-right: 2.5rem;}
+
+
+
+/* ABSTRACT HERO GRAPHIC */
+.hero-graphic {
+  position: relative; height: 100%; min-height: 500px; z-index: 10;
+  animation: fadeLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: 0.2s;
+}
+.glass-pane {
+  position: absolute; right: 0; top: 10%; width: 90%; height: 80%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.3) 100%);
+  backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.8);
+  border-radius: var(--r-lg); box-shadow: var(--sh-float);
+  display: flex; flex-direction: column; padding: 2rem; gap: 1.5rem;
+  transform: perspective(1000px) rotateY(-5deg) rotateX(2deg); transform-style: preserve-3d;
+}
+.gp-header { display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom:1rem;}
+.gp-title { font-weight: 800; font-size: 1.2rem; }
+.gp-stat { display:flex; gap:1rem;}
+.gp-card { background: #fff; padding: 1.5rem; border-radius: var(--r-md); box-shadow: var(--sh-sm); border: 1px solid rgba(0,0,0,0.02); display:flex; gap:1.2rem; align-items:center; transform: translateZ(20px); transition: transform 0.3s;}
+.gp-card:hover { transform: translateZ(30px) scale(1.02); }
+.gpc-icon { width: 50px; height: 50px; border-radius: 12px; display:flex; align-items:center; justify-content:center; font-size:1.5rem;}
+.gpc-text { flex:1; }
+.gpc-text .h { height: 12px; background: #E2E8F0; border-radius: 4px; margin-bottom: 8px; }
+.gpc-text .h.w-long { width: 80%; }
+.gpc-text .h.w-short { width: 40%; }
+.floating-badge {
+  position: absolute; background: white; padding: 0.8rem 1.5rem; border-radius: var(--r-pill); box-shadow: var(--sh-md); font-weight: 700; transform: translateZ(50px);
+}
+.fb-1 { top: -20px; right: -20px; color: var(--green); display:flex; align-items:center; gap:0.5rem;}
+.fb-2 { bottom: 40px; left: -40px; color: var(--accent); }
+
+/* SECTIONS (Phases) */
+section.app-section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);}
+section.app-section.visible { opacity: 1; transform: translateY(0); }
+
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-title { font-size: 2.8rem; font-weight: 800; margin-bottom: 1rem; letter-spacing:-0.03em;}
+.section-sub { color: var(--text-muted); font-size: 1.25rem; max-width: 600px; margin: 0 auto; font-weight: 500;}
+
+/* CARDS Grid */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; }
+.z-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 2rem; box-shadow: var(--sh-sm); transition: var(--transition);
+  position: relative; overflow: hidden;
+}
+.z-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: transparent; transition: var(--transition); }
+.z-card:hover { transform: translateY(-5px); box-shadow: var(--sh-md); border-color: #CBD5E1; }
+.z-card:hover::before { background: var(--accent); }
+
+/* PATH CARDS */
+.path-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+.path-title { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.01em;}
+.pill { padding: 0.35rem 0.85rem; border-radius: var(--r-pill); font-size: 0.8rem; font-weight: 700; border: 1.5px solid; display:inline-block; margin-top:0.5rem;}
+.pill-new { background: var(--green-light); color: var(--green); border-color: #A7F3D0; }
+.pill-enh { background: #FFFBEB; color: #D97706; border-color: #FDE68A; }
+.hours-badge { background: var(--bg); color: var(--text-muted); padding: 0.4rem 1rem; border-radius: var(--r-pill); font-size: 0.85rem; font-weight: 700; border: 1px solid var(--border);}
+.path-desc { color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem; line-height: 1.6; font-weight: 500;}
+.why-box { background: var(--bg); border-left: 4px solid var(--accent); padding: 1rem 1.2rem; border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: 0.9rem; color: var(--text-main); margin-bottom: 1.5rem; font-weight: 500;}
+.res-link { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: white; border: 1px solid var(--border); border-radius: var(--r-pill); font-size: 0.85rem; font-weight: 600; color: var(--text-main); text-decoration: none; transition: var(--transition); margin: 0 0.5rem 0.5rem 0; box-shadow: var(--sh-sm);}
+.res-link:hover { border-color: var(--accent); color: var(--accent); box-shadow: 0 4px 10px var(--glow); transform: translateY(-1px);}
+
+.cb-wrap { display:flex; align-items:center; gap:0.8rem; margin-top:1.5rem; padding-top:1.5rem; border-top: 1px dashed var(--border);}
+.cb-wrap input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; border-radius:6px;}
+.cb-wrap label { margin:0; font-size:0.95rem; font-weight:600; color:var(--text-main); cursor:pointer; text-transform:none; letter-spacing:0;}
+
+/* PROGRESS */
+.prog-container { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 2rem; margin-bottom: 3rem; box-shadow: var(--sh-sm);}
+.prog-header { display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem; margin-bottom:1rem;}
+.prog-bar { background: var(--bg); border-radius: var(--r-pill); height: 12px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);}
+.prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #60A5FA); border-radius: var(--r-pill); transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* JOB CARDS */
+.job-card { cursor: pointer; display: flex; flex-direction: column; }
+.job-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.job-card.selected::before { background: var(--accent); }
+.job-header { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.5rem; }
+.job-logo { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.4rem; color: #fff; box-shadow: var(--sh-sm);}
+.job-title { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em;}
+.job-co { color: var(--text-muted); font-size: 0.95rem; margin-top: 0.2rem; font-weight: 500;}
+
+/* Animated Match Score Ring */
+.match-score-wrap { margin-left: auto; position: relative; width: 50px; height: 50px; display:flex; align-items:center; justify-content:center;}
+.match-score-wrap svg { position: absolute; top:0; left:0; transform: rotate(-90deg); width: 50px; height: 50px; }
+.match-score-wrap circle { fill: none; stroke-width: 4; stroke-linecap: round; }
+.match-score-wrap .bg-circle { stroke: var(--bg); }
+.match-score-wrap .prog-circle { stroke: var(--green); transition: stroke-dasharray 1s ease-out; }
+.match-val { font-size: 0.9rem; font-weight: 800; color: var(--green); }
+
+.job-meta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+.j-tag { padding: 0.4rem 1rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-pill); font-size: 0.8rem; color: var(--text-main); font-weight:600;}
+.job-card p { font-size:0.95rem; color:var(--text-muted); line-height:1.6; margin-bottom:1.5rem; flex:1; font-weight:500;}
+
+/* MOCK INTERVIEW UI */
+.interview-container { display: flex; height: 80vh; min-height: 550px; background: linear-gradient(135deg, #1e3a8a 0%, #0ea5e9 100%); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--sh-float); margin-top: 2rem;}
+.robot-section { flex: 1; position: relative; }
+.chat-section { flex: 1.2; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+.speech-bubble {
+  position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%);
+  background: rgba(255,255,255,0.95); backdrop-filter: blur(20px);
+  padding: 24px; border-radius: 24px; max-width: 380px; width: 90%; box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+  transition: all 0.4s ease; opacity: 0; margin-left: -50%; transform: translateX(50%) translateY(20px) scale(0.9); z-index: 10;
+}
+.speech-bubble.active { opacity: 1; margin-left: -50%; transform: translateX(50%) translateY(0) scale(1); }
+.chat-section textarea { width: 100%; height: 160px; padding: 24px; border: 2px solid rgba(255,255,255,0.2); 
+           border-radius: 24px; background: rgba(255,255,255,0.1); backdrop-filter: blur(20px);
+           color: white; font-size: 16px; resize: none; margin-bottom: 0;}
+.chat-section textarea:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(59,130,246,0.1); }
+.chat-section textarea::placeholder { color: rgba(255,255,255,0.6); }
+.start-btn { background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 16px 32px; border-radius: 16px; font-weight: bold; font-size: 16px; cursor: pointer; transition: all 0.3s; border: none;}
+.start-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(16,185,129,0.4); }
+.start-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.submit-btn { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; flex: 1; padding: 16px 32px; border-radius: 16px; font-weight: bold; font-size: 16px; cursor: pointer; transition: all 0.3s; border: none;}
+.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.int-feedback { background: rgba(16,185,129,0.2); border: 2px solid rgba(16,185,129,0.5); border-radius: 20px; padding: 24px; margin-top: 24px; display: none;}
+
+/* PHASES NAV */
+.phase-steps { display: flex; justify-content: center; gap: 0.8rem; margin-bottom: 4rem; }
+.p-step { padding: 0.8rem 2rem; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--r-pill); font-size: 0.95rem; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: var(--transition); box-shadow: var(--sh-sm);}
+.p-step.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: var(--sh-md);}
+.p-step.done { border-color: var(--green); color: var(--green); background: var(--green-light);}
+
+/* UTIL */
+.hidden { display: none !important; }
+@keyframes slideIn { from{ opacity:0; transform:translateY(15px); } to{ opacity:1; transform:none; } }
+@keyframes fadeUp { from{ opacity:0; transform:translateY(30px); } to{ opacity:1; transform:none; } }
+@keyframes fadeLeft { from{ opacity:0; transform:translateX(30px) rotateY(-5deg) rotateX(2deg); } to{ opacity:1; transform:translate(0) rotateY(-5deg) rotateX(2deg); } }
+.spinner { width:20px; height:20px; border:2.5px solid rgba(255,255,255,0.3); border-top-color:#fff; border-radius:50%; animation: spin 0.8s linear infinite;}
+@keyframes spin { to { transform: rotate(360deg); } }
+#toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--primary); color: #fff; padding: 1.2rem 2rem; border-radius: var(--r-pill); font-size: 1rem; z-index: 1000; transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1); transform: translateY(100px); opacity: 0; font-weight: 600; box-shadow: 0 10px 25px rgba(15,23,42,0.3);}
+#toast.show { transform: translateY(0); opacity: 1; }
+
+@media(max-width: 900px) {
+  #hero { grid-template-columns: 1fr; padding-top: 8rem; text-align: center;}
+  .hero-content { margin: 0 auto; }
+  .hero-graphic { display: none; }
+  .nav-wrapper { top: 1rem; }
+  nav { padding-right: 1.5rem; gap:1.5rem;}
+  .nav-cta { display: none; }
+  .form-grid { grid-template-columns: 1fr;}
+  .interview-layout { grid-template-columns: 1fr; }
+  .bot-container { min-height: 300px; }
+  .dashboard-grid { grid-template-columns: 1fr !important; }
+}
+
+/* DASHBOARD ENHANCEMENTS */
+.dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+.dash-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 2rem; box-shadow: var(--sh-sm); transition: var(--transition); }
+.dash-card:hover { transform: translateY(-4px); box-shadow: var(--sh-float); }
+.dash-card-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; color: var(--text-main); }
+.dash-card-title svg { width:20px; height:20px; color: var(--accent); }
+
+/* Growth Chart */
+.chart-container { height: 180px; display: flex; align-items: flex-end; gap: 12px; padding: 1rem 0; }
+.chart-bar-wrapper { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.chart-bar { width: 100%; background: var(--accent-light); border-radius: 4px 4px 0 0; position: relative; transition: height 1s ease-out; min-height: 4px; }
+.chart-bar:hover { background: var(--accent); }
+.chart-day { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+
+/* Leaderboard */
+.leader-table { width: 100%; border-collapse: collapse; }
+.leader-row { border-bottom: 1px solid var(--border); }
+.leader-row:last-child { border-bottom: none; }
+.leader-cell { padding: 1rem 0.5rem; font-size: 0.95rem; font-weight: 600; }
+.rank-badge { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; background: var(--bg); color: var(--text-muted); }
+.rank-1 { background: #FEF3C7; color: #D97706; font-weight: 800; }
+
+/* Rejection Analyzer */
+.analyzer-box { background: var(--bg); border: 1.5px dashed var(--border); border-radius: var(--r-md); padding: 1.5rem; margin-top: 1rem; }
+.ana-result { margin-top: 1.5rem; padding: 1.5rem; background: white; border-radius: var(--r-md); border: 1px solid var(--border); display: none; animation: fadeUp 0.4s ease-out; }
+.ana-tag { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 0.5rem; display: block; }
+
+/* QUIZ UI */
+.quiz-option { width: 100%; text-align: left; padding: 1.2rem 1.5rem; background: var(--bg); border: 2px solid var(--border); border-radius: var(--r-md); margin-bottom: 1rem; font-weight: 600; transition: var(--transition); cursor: pointer; color: var(--text-main); position: relative; }
+.quiz-option:hover { border-color: var(--accent); background: var(--accent-light); }
+.quiz-option.selected { border-color: var(--accent); background: var(--accent-light); box-shadow: 0 0 0 4px var(--glow); }
+.quiz-option.selected::after { content: '✓'; position: absolute; right: 1.5rem; color: var(--accent); font-weight: 800; }
+.quiz-result-item { padding: 1.2rem; border-radius: var(--r-md); margin-bottom: 1rem; border-left: 4px solid; }
+.quiz-correct { background: var(--green-light); border-left-color: var(--green); }
+.quiz-wrong { background: #FEF2F2; border-left-color: #EF4444; }
+
+/* CODING LAB UI */
+.code-editor-container { background: #1E293B; border-radius: var(--r-md); overflow: hidden; border: 1px solid #334155; box-shadow: var(--sh-md); }
+.editor-toolbar { background: #0F172A; padding: 0.8rem 1.5rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #334155; }
+.code-textarea { width: 100%; height: 400px; background: #0F172A; border: none; color: #E2E8F0; font-family: 'Fira Code', 'Courier New', monospace; font-size: 1rem; padding: 1.5rem; outline: none; resize: none; line-height: 1.5; }
+.output-panel { background: #020617; color: #10B981; padding: 1.5rem; font-family: monospace; font-size: 0.95rem; border-top: 1px solid #334155; min-height: 120px; white-space: pre-wrap; }
+.output-header { display: flex; align-items: center; justify-content: space-between; color: #94A3B8; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8rem; }
+
+/* PROJECT LAB UI */
+.project-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 2.5rem; box-shadow: var(--sh-float); animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1); }
+.proj-feature-list { list-style: none; margin: 1.5rem 0; }
+.proj-feature-list li { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; font-weight: 600; font-size: 0.95rem; }
+.proj-feature-list li::before { content: '→'; color: var(--accent); font-weight: 800; }
+</style>
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- FLOATING NAV -->
+<div class="nav-wrapper">
+  <nav>
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linejoin="round"/></svg>
+      SkillSurge
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showSection('hero')" id="nav-home" class="active">Home</a></li>
+      <li><a href="#" onclick="showSection('phase1')" id="nav-learn">Learn</a></li>
+      <li><a href="#" onclick="showSection('phase3')" id="nav-practice">Practice</a></li>
+      <li><a href="#" onclick="showSection('coding-lab')" id="nav-code">Code</a></li>
+      <li><a href="#" onclick="showSection('project-lab')" id="nav-projects">Projects</a></li>
+      <li><a href="#" onclick="showSection('dashboard')" id="nav-dash">Dashboard</a></li>
+    </ul>
+    <a href="#" onclick="showSection('hero')" class="nav-cta">Get Started &rarr;</a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="early-access-pill"><span></span> Now available for early access</div>
+    <h1 class="hero-title">Real-time insight for <span class="highlight-text">modern careers</span></h1>
+    <p class="hero-desc">Powerful AI platform simplifying career transitions. Map your degree to your dream job, analyze skill gaps, and prep with live mock interviews.</p>
+    
+    <div class="hero-form-box">
+      <div class="form-grid">
+        <div>
+          <label>Your Degree</label>
+          <select id="degree-select">
+            <option value="btech_cse">B.Tech Computer Science</option>
+            <option value="btech_ece">B.Tech Electronics</option>
+            <option value="bsc_math">B.Sc Mathematics</option>
+            <option value="mba">MBA</option>
+          </select>
+        </div>
+        <div>
+          <label>Target Role</label>
+          <input type="text" id="role-input" placeholder="e.g. Fullstack Developer" value="Fullstack Developer">
+        </div>
+      </div>
+      <div style="display:flex; gap:1rem;">
+        <button class="btn btn-dark" id="analyze-btn" onclick="analyzeDegree()" style="flex:1">
+          <span id="analyze-btn-txt">Analyze Skills &rarr;</span>
+          <div class="spinner hidden" id="analyze-spin"></div>
+        </button>
+      </div>
+    </div>
+
+
+  </div>
+  
+  <div class="hero-graphic">
+    <div class="glass-pane">
+      <div class="gp-header">
+        <div class="gp-title">Skill Analysis</div>
+        <div class="gp-stat"><span style="color:var(--text-muted); font-size:0.9rem;">Match</span> <strong style="color:var(--green)">92%</strong></div>
+      </div>
+      <div class="gp-card">
+        <div class="gpc-icon" style="background:#EFF6FF; color:#3B82F6;">⚛️</div>
+        <div class="gpc-text"><div class="h w-long"></div><div class="h w-short"></div></div>
+      </div>
+      <div class="gp-card">
+        <div class="gpc-icon" style="background:#FFFBEB; color:#D97706;">☁️</div>
+        <div class="gpc-text"><div class="h w-long"></div><div class="h w-short"></div></div>
+      </div>
+      <div class="floating-badge fb-1">✓ Role Ready</div>
+      <div class="floating-badge fb-2">Mock Interview AI</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 1: SKILL PATHS -->
+<section id="phase1" class="app-section hidden">
+  <div class="phase-steps">
+    <button class="p-step active" id="tab1">1. Skill Bridge</button>
+    <button class="p-step" id="tab2">2. Job Match</button>
+    <button class="p-step" id="tab3">3. Interview</button>
+  </div>
+  <div class="section-header">
+    <h2 class="section-title">Your Learning Plan</h2>
+    <p class="section-sub" id="p1-subtitle">Bridging the gap between your degree and target role.</p>
+  </div>
+  
+  <div class="prog-container">
+    <div class="prog-header">
+      <span>Total Progress</span><span id="progress-label" style="color:var(--accent)">0%</span>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="skills-progress" style="width:0%"></div></div>
+  </div>
+
+  <div class="card-grid" id="paths-container"></div>
+  
+  <div style="margin-top:4rem; text-align:center;">
+    <button class="btn btn-dark" onclick="goToJobs()">View Matched Jobs &rarr;</button>
+    <button class="btn btn-outline" style="margin-left:1rem;" onclick="checkAll()">Check All Skills</button>
+  </div>
+</section>
+
+<!-- PHASE 2: JOBS -->
+<section id="phase2" class="app-section hidden">
+  <div class="phase-steps">
+    <button class="p-step done">✓ Skill Bridge</button>
+    <button class="p-step active">2. Job Match</button>
+    <button class="p-step">3. Interview</button>
+  </div>
+  <div class="section-header">
+    <h2 class="section-title">Matched Roles</h2>
+    <p class="section-sub" id="p2-subtitle">Select a job to practice an AI mock interview.</p>
+  </div>
+
+  <div class="card-grid" id="jobs-container"></div>
+
+  <div style="margin-top:4rem; text-align:center;" id="start-interview-wrap" class="hidden">
+    <button class="btn btn-dark" onclick="startInterview()" style="font-size:1.1rem; padding: 1.2rem 2.5rem;">Start Mock Interview &rarr;</button>
+  </div>
+</section>
+
+<!-- PHASE 3: INTERVIEW -->
+<section id="phase3" class="app-section hidden">
+  <div class="phase-steps">
+    <button class="p-step done">✓ Skill Bridge</button>
+    <button class="p-step done">✓ Job Match</button>
+    <button class="p-step active">3. Interview</button>
+  </div>
+  <div class="section-header" style="margin-bottom: 2rem;">
+    <h2 class="section-title">Live Interview Prep</h2>
+    <p class="section-sub" id="p3-subtitle">Speak or type your answers naturally to the AI.</p>
+  </div>
+
+  <div class="interview-container">
+    <!-- SPLINE ROBOT -->
+    <div class="robot-section">
+      <iframe 
+        src="https://my.spline.design/untitled-avCyS5Hp5bz78es7RM6SWEJT/" 
+        frameborder="0" 
+        width="100%" 
+        height="100%"
+        title="AI Interview Robot">
+      </iframe>
+      
+      <!-- Speech Bubble -->
+      <div id="speechBubble" class="speech-bubble">
+        <div style="font-weight: bold; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          🤖 AI Interviewer
+        </div>
+        <div id="questionText">Ready to start the interview? Press "Start Interview" to begin.</div>
+      </div>
+    </div>
+    
+    <!-- Interview Chat -->
+    <div class="chat-section">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <h1 style="font-size: 3.5rem; font-weight: 900; background: linear-gradient(135deg, white, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; line-height: 1;">
+          Mock Interview
+        </h1>
+        <div id="status" style="padding: 16px 32px; border-radius: 16px; font-weight: bold; font-size: 1.3rem; margin-top: 16px; background: rgba(75,85,99,0.3); color: #d1d5db; border: 2px solid rgba(156,163,175,0.5);">
+          🔴 READY TO START
+        </div>
+      </div>
+      
+      <textarea id="answerInput" placeholder="Type your answer confidently..." disabled oninput="document.getElementById('submitBtn').disabled = this.value.length < 10;"></textarea>
+      
+      <div style="display: flex; gap: 16px; margin-top: 24px;">
+        <button id="submitBtn" class="submit-btn" disabled onclick="submitAnswer()">Submit Answer</button>
+        <button id="startBtn" class="start-btn" onclick="toggleInterview()">▶️ Start Interview</button>
+      </div>
+      
+      <div id="feedback" class="int-feedback"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="app-section hidden" style="padding-top:10rem;">
+  <div class="section-header">
+    <h2 class="section-title">Career Command Center</h2>
+    <p class="section-sub">Track your growth, compete globally, and learn from setbacks.</p>
+  </div>
+  
+  <div style="max-width: 1000px; margin: 0 auto; padding-bottom: 6rem;">
+    <!-- Top Row: Profile & Stats -->
+    <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+      <div class="z-card" id="profile-card" style="display:flex; align-items:center; gap:2rem;">
+        <div style="width:80px; height:80px; border-radius:50%; background:var(--accent-light); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:2rem; font-weight:800;" id="profile-avatar">?</div>
+        <div>
+          <div style="font-size:1.4rem; font-weight:800; margin-bottom:0.2rem;" id="profile-name">No Profile</div>
+          <div style="color:var(--text-muted); font-size:1rem; font-weight:600;" id="profile-degree"></div>
+        </div>
+        <button class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="clearProfile()">Reset</button>
+      </div>
+
+      <div class="z-card" style="display: flex; flex-direction: column; justify-content: center; text-align: center;">
+        <div style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; color: var(--accent); letter-spacing: 0.05rem;">Global Rank</div>
+        <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary); margin: 0.5rem 0;" id="dash-rank">#142</div>
+        <div style="font-size: 0.95rem; font-weight: 600; color: var(--text-muted);"><span id="dash-karma">450</span> Karma Points</div>
+      </div>
+    </div>
+
+    <!-- Middle Grid: Reports & Competition -->
+    <div class="dashboard-grid">
+      <!-- Weekly Growth -->
+      <div class="dash-card">
+        <div class="dash-card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Weekly Growth Report
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; font-weight: 500;">Interview readiness score over the last 7 days.</p>
+        <div class="chart-container" id="growth-chart">
+          <!-- Bars injected via JS -->
+        </div>
+      </div>
+
+      <!-- Global Competition -->
+      <div class="dash-card">
+        <div class="dash-card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+          Global Competition
+        </div>
+        <table class="leader-table" id="leaderboard-body">
+          <!-- Rows injected via JS -->
+        </table>
+      </div>
+    </div>
+
+    <!-- Rejection Analyzer -->
+    <div class="dash-card" style="margin-top: 2rem;">
+      <div class="dash-card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        "Why You Got Rejected" Analyzer
+      </div>
+      <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem; font-weight: 500;">Paste the feedback or rejection email you received. Our AI will analyze the hidden skill gaps.</p>
+      
+      <div class="analyzer-box">
+        <textarea id="rej-input" placeholder="Paste rejection email here..." style="width: 100%; border: none; background: transparent; font-family: inherit; font-size: 0.95rem; min-height: 100px; outline: none; resize: vertical;"></textarea>
+      </div>
+      <button class="btn btn-dark" style="margin-top: 1.5rem; width: 100%;" onclick="analyzeRejection()" id="rej-btn">Analyze Feedback with AI</button>
+
+      <div class="ana-result" id="rej-result">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+          <div>
+            <span class="ana-tag">Detected Reason</span>
+            <div id="rej-reason" style="font-weight: 800; font-size: 1.1rem; color: var(--primary);"></div>
+          </div>
+          <div>
+            <span class="ana-tag">AI Confidence</span>
+            <div id="rej-conf" style="font-weight: 800; font-size: 1.1rem; color: var(--accent);">0%</div>
+          </div>
+        </div>
+        <div style="margin-top: 1.5rem;">
+          <span class="ana-tag">Deep Analysis</span>
+          <p id="rej-desc" style="font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); font-weight: 500;"></p>
+        </div>
+        <div style="margin-top: 1.5rem;">
+          <span class="ana-tag">Next Steps to Fix It</span>
+          <ul id="rej-steps" style="margin-top: 0.5rem; padding-left: 1.2rem; font-size: 0.95rem; color: var(--text-main); font-weight: 600; display: flex; flex-direction: column; gap: 0.5rem;">
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Sessions/History -->
+    <div style="margin-top: 4rem;">
+      <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:1.5rem;">Interview History</h3>
+      <div id="history-container"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CODING LAB -->
+<section id="coding-lab" class="app-section hidden" style="padding-top:10rem;">
+  <div class="section-header">
+    <h2 class="section-title">AI Coding Lab</h2>
+    <p class="section-sub">Practice core concepts with our online cloud-compiler.</p>
+  </div>
+  
+  <div style="max-width: 900px; margin: 0 auto;">
+    <div class="code-editor-container">
+      <div class="editor-toolbar">
+        <select id="code-lang" style="width: auto; background: transparent; border: none; color: #fff; text-transform: uppercase; cursor: pointer;">
+          <option value="python" style="background: #0f172a">Python</option>
+          <option value="javascript" style="background: #0f172a">JavaScript</option>
+          <option value="java" style="background: #0f172a">Java</option>
+          <option value="cpp" style="background: #0f172a">C++</option>
+        </select>
+        <button class="btn btn-dark btn-sm" onclick="runCode()" id="run-btn" style="background: var(--accent);">🚀 Run Code Now</button>
+      </div>
+      <textarea id="code-input" class="code-textarea" spellcheck="false"># Write your code here
+print("Hello SkillSurge!")</textarea>
+      <div class="output-panel">
+        <div class="output-header"><span>Console Output</span> <span id="run-status">Ready</span></div>
+        <div id="code-output">Output will appear here...</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT LAB -->
+<section id="project-lab" class="app-section hidden" style="padding-top:10rem;">
+  <div class="section-header">
+    <h2 class="section-title">AI Project Lab</h2>
+    <p class="section-sub">Generate high-impact resume projects tailored to your target role.</p>
+  </div>
+
+  <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+    <div id="project-gen-view">
+      <div class="z-card" style="padding: 4rem;">
+        <div style="font-size: 3rem; margin-bottom: 2rem;">🚀</div>
+        <h3 style="font-size: 1.8rem; font-weight: 800; margin-bottom:1rem;">Ready to build proof of skill?</h3>
+        <p style="color:var(--text-muted); margin-bottom: 2.5rem; font-weight: 600;">We'll generate a custom project architecture based on your current skills and target role.</p>
+        <button class="btn btn-dark" onclick="generateProject()" id="proj-btn" style="padding: 1.2rem 3rem;">Generate Resume Project</button>
+      </div>
+    </div>
+
+    <div id="project-result-view" style="display: none; text-align: left;">
+      <div class="project-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem;">
+          <div>
+            <span class="ana-tag" id="proj-diff">Intermediate</span>
+            <h2 id="proj-title" style="font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em;"></h2>
+            <p id="proj-tagline" style="font-size: 1.1rem; color: var(--accent); font-weight: 700; margin-top: 0.5rem;"></p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="$('project-result-view').style.display='none'; $('project-gen-view').style.display='block';">Reset</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem;">
+          <div>
+            <h4 style="font-weight: 800; font-size: 1.1rem; margin-bottom: 1rem;">The Problem</h4>
+            <p id="proj-problem" style="color: var(--text-muted); font-size: 1rem; line-height: 1.6; font-weight: 500; margin-bottom: 2rem;"></p>
+            
+            <h4 style="font-weight: 800; font-size: 1.1rem; margin-bottom: 1rem;">Core Features</h4>
+            <ul id="proj-features" class="proj-feature-list"></ul>
+          </div>
+          <div>
+            <div style="background: var(--bg); padding: 1.5rem; border-radius: var(--r-md); border: 1px solid var(--border);">
+              <h4 style="font-weight: 800; font-size: 1rem; margin-bottom: 1rem;">Recommended Tech</h4>
+              <div id="proj-tech" style="display: flex; flex-wrap: wrap; gap: 0.6rem;"></div>
+              
+              <hr style="margin: 1.5rem 0; border: none; border-top: 1px dashed var(--border);">
+              
+              <h4 style="font-weight: 800; font-size: 1rem; margin-bottom: 0.5rem;">Resume Impact</h4>
+              <p id="proj-impact" style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; line-height: 1.5;"></p>
+            </div>
+            <button class="btn btn-dark btn-full" style="margin-top: 1.5rem;" onclick="showSection('coding-lab')">Start Writing Code</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="toast"></div>
+
+<!-- SCORE MODAL is kept simple via JS alert or similar if we want to save code space, or use the DOM one. We'll use a clean DOM modal. -->
+<div class="modal-bg" id="score-modal" style="position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(8px); z-index:200; display:none; align-items:center; justify-content:center;">
+  <div class="modal-content" style="background:var(--surface); border-radius:var(--r-lg); padding:4rem; max-width:450px; width:95%; text-align:center; box-shadow:var(--sh-float);">
+    <h2 style="font-size:2.2rem; font-weight:800; margin-bottom:0.5rem; letter-spacing:-0.02em;">Interview Complete</h2>
+    <p style="color:var(--text-muted); margin-bottom:2.5rem; font-size:1.1rem; font-weight:500;">Based on your answers, here is your score.</p>
+    <div class="score-ring" id="final-score" style="width: 160px; height: 160px; border-radius: 50%; border: 10px solid var(--accent); margin: 0 auto 2.5rem; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; font-weight: 800; color: var(--primary);">0</div>
+    <div style="font-weight:800; font-size:1.4rem; margin-bottom:0.8rem; color:var(--primary);" id="final-badge"></div>
+    <p style="color:var(--text-muted); font-size:1rem; margin-bottom:3rem; line-height:1.6;" id="final-rec"></p>
+    <button class="btn btn-dark btn-full" onclick="closeModal()">Return to Dashboard</button>
+  </div>
+</div>
+
+<!-- QUIZ MODAL -->
+<div class="modal-bg" id="quiz-modal" style="position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(8px); z-index:210; display:none; align-items:center; justify-content:center;">
+  <div class="modal-content" style="background:var(--surface); border-radius:var(--r-lg); padding:3rem; max-width:600px; width:95%; box-shadow:var(--sh-float); max-height: 90vh; overflow-y: auto;">
+    <div id="quiz-init-view">
+      <div style="text-align:center; margin-bottom: 2rem;">
+        <div style="width:64px; height:64px; background:var(--accent-light); color:var(--accent); border-radius:16px; display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; font-size:1.5rem;">❓</div>
+        <h2 id="quiz-topic-title" style="font-size:1.8rem; font-weight:800; margin-bottom:0.5rem;">Knowledge Check</h2>
+        <p style="color:var(--text-muted); font-weight:600;">Test your understanding of this module.</p>
+      </div>
+      <div id="quiz-questions-wrap"></div>
+      <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+        <button class="btn btn-outline" style="flex:1" onclick="$('quiz-modal').style.display='none'">Cancel</button>
+        <button class="btn btn-dark" style="flex:2" onclick="submitQuiz()" id="quiz-submit-btn">Submit Assessment</button>
+      </div>
+    </div>
+    
+    <div id="quiz-result-view" style="display:none;">
+       <div style="text-align:center; margin-bottom: 2rem;">
+         <div id="quiz-result-score" style="font-size:3rem; font-weight:800; color:var(--accent);">0%</div>
+         <h3 id="quiz-result-msg" style="font-size:1.4rem; font-weight:800; margin: 0.5rem 0;">Assessment Complete</h3>
+       </div>
+       <div id="quiz-results-details"></div>
+       <button class="btn btn-dark btn-full" style="margin-top: 2.5rem;" onclick="$('quiz-modal').style.display='none'">Continue Journey</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Scroll Reveal Observer
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+
+// State & Utilities
+const S={degree:'btech_cse',role:'Fullstack Developer',paths:[],jobs:[],selectedJob:null,qIndex:0,answers:[],totalQ:5,listening:false, currentQuiz:null, userQuizAnswers:{}};
+function $(id){return document.getElementById(id);}
+function toast(msg){const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3500);}
+
+function showSection(id){
+  ['hero','phase1','phase2','phase3','dashboard','coding-lab','project-lab'].forEach(s=>{
+    const el=$(s); if(el) { el.classList[s===id?'remove':'add']('hidden'); el.classList.remove('visible'); }
+  });
+  ['nav-home','nav-dash','nav-learn','nav-practice','nav-code','nav-projects'].forEach(i=>{
+    const el=$(i); if(el) el.classList.remove('active');
+  });
+  if(id==='hero') $('nav-home').classList.add('active');
+  if(id==='dashboard') { $('nav-dash').classList.add('active'); renderDashboard(); }
+  if(id==='phase1') $('nav-learn').classList.add('active');
+  if(id==='phase3') $('nav-practice').classList.add('active');
+  if(id==='coding-lab') $('nav-code').classList.add('active');
+  if(id==='project-lab') $('nav-projects').classList.add('active');
+  
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=> { if($(id)) observer.observe($(id)); }, 50);
+}
+
+async function apiCall(url,method='GET',body=null){
+  try{ const opts={method,headers:{'Content-Type':'application/json'}}; if(body) opts.body=JSON.stringify(body);
+       const r=await fetch(url,opts); return r.ok?await r.json():null;
+  }catch(e){return null;}
+}
+
+function renderDashboard(){
+  const p=JSON.parse(localStorage.getItem('ss_profile') || '{}');
+  if(!p.name) return;
+  $('profile-name').textContent=p.name;
+  $('profile-avatar').textContent=p.name[0].toUpperCase();
+  $('profile-degree').textContent=(p.degree==='btech_cse'?'B.Tech CSE':p.degree.toUpperCase()) + ' • ' + p.role;
+  
+  const h=JSON.parse(localStorage.getItem('ss_history') || '[]');
+  $('history-container').innerHTML=h.length?h.reverse().map(s=>`
+    <div class="history-item">
+      <div>
+        <div style="font-weight:800; font-size:1.1rem; margin-bottom:0.2rem;">${s.role}</div>
+        <div style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">${new Date(s.date).toLocaleDateString()} • Score: ${s.score}%</div>
+      </div>
+      <div class="badge" style="background:var(--accent-light); color:var(--accent);">${s.score>=80?'Expert':'Growth'}</div>
+    </div>
+  `).join(''):'<div style="text-align:center; padding:3rem; color:var(--text-muted); font-weight:600;">No sessions yet. Start your first analysis!</div>';
+
+  fetchDashboardStats();
+}
+
+async function fetchDashboardStats(){
+  const d = await apiCall('/api/dashboard-stats');
+  if(!d) return;
+  $('dash-rank').textContent = '#' + d.global_rank;
+  $('dash-karma').textContent = d.karma;
+  
+  // Render Chart
+  const chart = $('growth-chart');
+  chart.innerHTML = d.growth.map(g => `
+    <div class="chart-bar-wrapper">
+      <div class="chart-bar" style="height: ${g.score}%"></div>
+      <div class="chart-day">${g.day}</div>
+    </div>
+  `).join('');
+
+  // Render Leaderboard
+  const lb = $('leaderboard-body');
+  lb.innerHTML = d.leaderboard.map(u => `
+    <tr class="leader-row">
+      <td class="leader-cell" style="width:40px;"><div class="rank-badge ${u.rank===1?'rank-1':''}">${u.rank}</div></td>
+      <td class="leader-cell">${u.name}</td>
+      <td class="leader-cell" style="text-align:right; color:var(--accent).">${u.points} pts</td>
+    </tr>
+  `).join('');
+}
+
+async function analyzeRejection(){
+  const text = $('rej-input').value;
+  if(!text) return toast('Please paste the rejection text first.');
+  
+  const btn = $('rej-btn');
+  btn.disabled = true; btn.textContent = 'Analyzing with AI...';
+  
+  const res = await apiCall('/api/analyze-rejection', 'POST', { text });
+  btn.disabled = false; btn.textContent = 'Analyze Feedback with AI';
+  
+  if(!res) return toast('Analysis failed. Try again.');
+  
+  $('rej-reason').textContent = res.reason;
+  $('rej-conf').textContent = (res.confidence || 85) + '%';
+  $('rej-desc').textContent = res.analysis;
+  $('rej-steps').innerHTML = res.action_items.map(s => `<li>${s}</li>`).join('');
+  $('rej-result').style.display = 'block';
+  $('rej-result').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+async function loadQuiz(topic) {
+  $('quiz-topic-title').textContent = topic;
+  $('quiz-questions-wrap').innerHTML = '<div style="text-align:center; padding:2rem;"><div class="spinner" style="border-top-color:var(--accent); margin:0 auto;"></div><p style="margin-top:1rem; font-weight:600; color:var(--text-muted);">Loading Assessment...</p></div>';
+  $('quiz-init-view').style.display = 'block';
+  $('quiz-result-view').style.display = 'none';
+  $('quiz-modal').style.display = 'flex';
+  $('quiz-submit-btn').disabled = true;
+
+  const data = await apiCall(`/api/quiz?topic=${encodeURIComponent(topic)}`);
+  if(!data || !data.quiz) {
+    $('quiz-modal').style.display = 'none';
+    return toast('Quiz not available for this module yet.');
+  }
+
+  S.currentQuiz = data.quiz;
+  S.currentQuizTopic = topic;
+  S.userQuizAnswers = {};
+  
+  $('quiz-questions-wrap').innerHTML = data.quiz.map((q, qIdx) => `
+    <div style="margin-bottom: 2rem;">
+      <div style="font-weight: 800; font-size: 1.05rem; margin-bottom: 1.2rem; display: flex; gap: 0.8rem;">
+        <span style="color:var(--accent)">Q${qIdx+1}.</span> ${q.q}
+      </div>
+      <div>
+        ${q.options.map((opt, optIdx) => `
+          <div class="quiz-option" id="q-${q.id}-opt-${optIdx}" onclick="selectQuizOption(${q.id}, ${optIdx})">${opt}</div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+  $('quiz-submit-btn').disabled = false;
+}
+
+function selectQuizOption(qId, optIdx) {
+  // Remove selected from all options of this question
+  const q = S.currentQuiz.find(x => x.id === qId);
+  q.options.forEach((_, i) => $(`q-${qId}-opt-${i}`).classList.remove('selected'));
+  
+  // Add selected back
+  $(`q-${qId}-opt-${optIdx}`).classList.add('selected');
+  S.userQuizAnswers[qId] = optIdx;
+}
+
+async function submitQuiz() {
+  if(Object.keys(S.userQuizAnswers).length < S.currentQuiz.length) {
+    return toast('Please answer all questions before submitting.');
+  }
+
+  const btn = $('quiz-submit-btn');
+  btn.disabled = true; btn.textContent = 'Submitting...';
+
+  const res = await apiCall('/api/quiz', 'POST', {
+    topic: S.currentQuizTopic,
+    answers: S.userQuizAnswers
+  });
+
+  btn.disabled = false; btn.textContent = 'Submit Assessment';
+  if(!res) return toast('Submission failed.');
+
+  // Show Results
+  $('quiz-init-view').style.display = 'none';
+  $('quiz-result-view').style.display = 'block';
+  $('quiz-result-score').textContent = res.score + '%';
+  $('quiz-result-msg').textContent = res.message;
+  
+  $('quiz-results-details').innerHTML = res.results.map((r, i) => {
+    const q = S.currentQuiz.find(x => x.id === r.id);
+    return `
+      <div class="quiz-result-item ${r.is_correct ? 'quiz-correct' : 'quiz-wrong'}">
+        <div style="font-weight: 800; margin-bottom: 0.5rem;">Q${i+1}: ${r.is_correct ? 'Correct' : 'Incorrect'}</div>
+        <p style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-muted); font-weight: 600;">Correct Answer: ${r.correct_answer}</p>
+        <p style="font-size: 0.95rem; line-height: 1.5;">${r.explanation}</p>
+      </div>
+    `;
+  }).join('');
+}
+
+// CODING LAB JS
+async function runCode() {
+  const code = $('code-input').value, lang = $('code-lang').value;
+  if(!code) return toast('Please write some code first.');
+  
+  const btn = $('run-btn'), status = $('run-status'), out = $('code-output');
+  btn.disabled = true; btn.textContent = 'Compiling...';
+  status.textContent = 'Executing...';
+  out.textContent = 'Awaiting output from Piston Cloud...';
+
+  const res = await apiCall('/api/compile', 'POST', { code, language: lang });
+  btn.disabled = false; btn.textContent = '🚀 Run Code Now';
+  
+  if(!res) {
+    status.textContent = 'Error';
+    out.textContent = 'Cloud compiler unreachable. Check your connection.';
+    return;
+  }
+  
+  status.textContent = res.code === 0 ? 'Success' : 'Exited with Error';
+  out.textContent = res.output || 'No output produced.';
+}
+
+// PROJECT LAB JS
+async function generateProject() {
+  const p = JSON.parse(localStorage.getItem('ss_profile') || '{}');
+  const role = p.role || S.role;
+  const skills = S.paths.map(pt => pt.topic);
+  
+  const btn = $('proj-btn');
+  btn.disabled = True; btn.textContent = 'AI is Architecting...';
+  
+  const res = await apiCall('/api/generate-project', 'POST', { role, skills });
+  btn.disabled = false; btn.textContent = 'Generate Resume Project';
+  
+  if(!res) return toast('Generation failed. Ollama might be sleeping.');
+  
+  $('proj-title').textContent = res.title;
+  $('proj-tagline').textContent = res.tagline;
+  $('proj-problem').textContent = res.problem;
+  $('proj-diff').textContent = res.difficulty;
+  $('proj-impact').textContent = res.impact;
+  
+  $('proj-features').innerHTML = res.features.map(f => `<li>${f}</li>`).join('');
+  $('proj-tech').innerHTML = res.tech_stack.map(t => `<span class="j-tag" style="background:var(--accent-light);color:var(--accent);">${t}</span>`).join('');
+  
+  $('project-gen-view').style.display = 'none';
+  $('project-result-view').style.display = 'block';
+}
+
+// SVG Match Ring Generator
+function genMatchRing(score){
+  const circ = 2 * Math.PI * 23; const dash = circ * (score/100);
+  const color = score>=80?'#10B981':score>=60?'#F59E0B':'#EF4444';
+  return `
+    <div class="match-score-wrap">
+      <svg><circle class="bg-circle" cx="25" cy="25" r="23"/><circle class="prog-circle" cx="25" cy="25" r="23" stroke="${color}" stroke-dasharray="${dash} ${circ}"/></svg>
+      <span class="match-val" style="color:${color}">${score}</span>
+    </div>`;
+}
+
+// Phase 1: Analyze
+async function analyzeDegree(){
+  const deg=$('degree-select').value, role=$('role-input').value.trim();
+  if(!role){toast('Please enter a role');return;}
+  S.degree=deg; S.role=role;
+  $('analyze-btn-txt').textContent='Analyzing...'; $('analyze-spin').classList.remove('hidden'); $('analyze-btn').disabled=true;
+  
+  let data=await apiCall('/api/analyze','POST',{degree:deg,role});
+  
+  if(!data){
+    const paths = [
+      {topic:'React & Modern JS',hours:12,description:'Hooks, state management, ES6+ features.',why:'React powers 60%+ of modern frontends.',resources:[{name:'React Docs',url:'#',type:'docs'}],difficulty:'Intermediate',gap_level:'New Skill'},
+      {topic:'Node.js & Express APIs',hours:10,description:'RESTful APIs, JWT auth, system design.',why:'Node is essential for fullstack backend operations.',resources:[{name:'Node Guide',url:'#',type:'doc'}],difficulty:'Intermediate',gap_level:'Enhance'},
+      {topic:'PostgreSQL & Data Modeling',hours:8,description:'SQL, joins, indexing, database design patterns.',why:'Solid data persistence knowledge is required.',resources:[{name:'SQL Tutorial',url:'#',type:'course'}],difficulty:'Beginner',gap_level:'New Skill'}
+    ];
+    data={paths,degree:deg,role,total_hours:30};
+  }
+
+  S.paths=data.paths;
+  $('analyze-btn-txt').textContent='Analyze Skills →'; $('analyze-spin').classList.add('hidden'); $('analyze-btn').disabled=false;
+  
+  $('p1-subtitle').innerHTML=`Custom plan to become a <strong style="color:var(--primary)">${data.role||role}</strong> (~${data.total_hours} hrs)`;
+  const c=$('paths-container'); c.innerHTML='';
+  data.paths.forEach((p,i)=>{
+    const resHTML=p.resources.map(r=>`<a href="${r.url}" class="res-link"><svg style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg> ${r.name}</a>`).join('');
+    const mBadge = p.gap_level==='New Skill'?'<span class="pill pill-new">New Skill</span>':'<span class="pill pill-enh">Enhance</span>';
+    c.innerHTML+=`
+      <div class="z-card" style="animation: fadeUp 0.5s ease backwards; animation-delay: ${i*0.1}s">
+        <div class="path-header">
+          <div><div class="path-title">${p.topic}</div><div>${mBadge}</div></div>
+          <span class="hours-badge">⏱ ${p.hours} hrs</span>
+        </div>
+        <div class="path-desc">${p.description}</div>
+        <div class="why-box"><strong>Why:</strong> ${p.why}</div>
+        <div>${resHTML}</div>
+        <div class="cb-wrap">
+          <input type="checkbox" id="p-${i}" onchange="updateProgress()"> <label for="p-${i}">Mark module as completed</label>
+        </div>
+        <button class="btn btn-outline btn-sm" style="width:100%; margin-top:1.2rem; border-style:dashed; color:var(--accent); border-color:var(--accent);" onclick="loadQuiz('${p.topic}')">🧠 Take Knowledge Check</button>
+      </div>
+    `;
+  });
+  updateProgress();
+  saveHistory({degree:deg,role,date:new Date().toLocaleDateString()});
+  showSection('phase1');
+}
+
+function updateProgress(){
+  const total=S.paths.length; if(!total)return;
+  const chk=document.querySelectorAll('#paths-container input:checked').length;
+  const pct=Math.round((chk/total)*100);
+  $('skills-progress').style.width=pct+'%'; $('progress-label').textContent=pct+'%';
+}
+function checkAll(){ document.querySelectorAll('#paths-container input').forEach(c=>c.checked=true); updateProgress(); }
+
+// Phase 2: Jobs
+async function goToJobs(){
+  showSection('phase2');
+  $('jobs-container').innerHTML='<p style="text-align:center;width:100%;color:var(--text-muted);font-weight:600;">Analyzing matching algorithms...</p>';
+  let data=await apiCall(`/api/jobs?degree=${S.degree}&role=${encodeURIComponent(S.role)}`);
+  
+  if(!data||!data.jobs){
+    data = {jobs: [
+      {id:'j1',title:'Senior Fullstack Engineer',company:'ZovaTech',location:'Remote',type:'Full-time',salary:'$120k - $150k',description:'Build scalable Node.js applications and lead our shift to modern React architectures.',skills:['React','Node.js','TypeScript','AWS'],match_score:94,logo_color:'#3B82F6'},
+      {id:'j2',title:'Frontend Developer',company:'VitaHealth',location:'Hybrid',type:'Full-time',salary:'$100k - $130k',description:'Create accessible, fast, and beautiful UIs for our core healthcare practitioners tooling.',skills:['React','CSS','Tailwind','Jest'],match_score:82,logo_color:'#10B981'},
+      {id:'j3',title:'Backend Systems Engineer',company:'BoxMedia',location:'On-site',type:'Full-time',salary:'$110k - $140k',description:'Design and implement API architecture capable of handling millions of media streams.',skills:['Node.js','PostgreSQL','Docker'],match_score:76,logo_color:'#8B5CF6'}
+    ]};
+  }
+  
+  S.jobs=data.jobs;
+  $('jobs-container').innerHTML='';
+  data.jobs.slice(0,6).forEach((j,i)=>{
+    const tagHTML = j.skills.map(s=>`<span class="j-tag">${s}</span>`).join('');
+    $('jobs-container').innerHTML+=`
+      <div class="z-card job-card" id="jobC-${i}" onclick="selectJob(${i})" style="animation: fadeUp 0.5s ease backwards; animation-delay: ${i*0.1}s">
+        <div class="job-header">
+          <div class="job-logo" style="background:${j.logo_color||'#111'}">${j.company.charAt(0)}</div>
+          <div><div class="job-title">${j.title}</div><div class="job-co">${j.company} &bull; ${j.location}</div></div>
+          ${genMatchRing(j.match_score)}
+        </div>
+        <p>${j.description}</p>
+        <div class="job-meta">${tagHTML}</div>
+      </div>
+    `;
+  });
+}
+function selectJob(idx){
+  document.querySelectorAll('.job-card').forEach(c=>c.classList.remove('selected'));
+  $('jobC-'+idx).classList.add('selected');
+  S.selectedJob=S.jobs[idx];
+  $('start-interview-wrap').classList.remove('hidden');
+}
+
+// Phase 3: Interview (NEW DESIGN LOGIC)
+let interviewActive = false;
+
+function startInterview(){
+  if(!S.selectedJob){toast('Please select a job first');return;}
+  S.qIndex=0; S.answers=[];
+  S.questions=[
+    {q:`Tell me about your experience related to a ${S.selectedJob.title}.`, type:"tech", category:"Experience"},
+    {q:"Walk me through a time you disagreed with an engineering decision. How did you resolve it?", type:"behavioral", category:"Communication"},
+    {q:`Explain a complex technical concept relevant to ${S.selectedJob.company} as if I am a beginner.`, type:"tech", category:"Core Programming"}
+  ];
+  S.totalQ=S.questions.length;
+  showSection('phase3');
+  $('p3-subtitle').innerHTML=`Interviewing for <strong style="color:var(--primary)">${S.selectedJob.title}</strong> at <strong style="color:var(--primary)">${S.selectedJob.company}</strong>`;
+  
+  // reset state
+  interviewActive = false;
+  $('status').textContent = '🔴 READY TO START';
+  $('status').style.background = 'rgba(75,85,99,0.3)';
+  $('status').style.color = '#d1d5db';
+  $('status').style.borderColor = 'rgba(156,163,175,0.5)';
+  $('answerInput').disabled = true;
+  $('submitBtn').disabled = true;
+  $('speechBubble').classList.remove('active');
+  $('startBtn').textContent = '▶️ Start Interview';
+  $('startBtn').classList.add('start-btn');
+  $('startBtn').classList.remove('submit-btn');
+  $('answerInput').value = '';
+  $('feedback').style.display = 'none';
+  $('questionText').textContent = 'Ready to start the interview? Press "Start Interview" to begin.';
+}
+
+function toggleInterview(){
+  interviewActive = !interviewActive;
+  const status = $('status'); const speechBubble = $('speechBubble'); const startBtn = $('startBtn'); const answerInput = $('answerInput'); const submitBtn = $('submitBtn'); const feedback = $('feedback');
+
+  if (interviewActive) {
+    status.textContent = '🟢 LIVE SESSION';
+    status.style.background = 'rgba(34,197,94,0.3)';
+    status.style.color = '#10b981';
+    status.style.borderColor = 'rgba(34,197,94,0.6)';
+    answerInput.disabled = false;
+    submitBtn.disabled = answerInput.value.length < 10;
+    speechBubble.classList.add('active');
+    startBtn.textContent = '⏹️ End Session';
+    startBtn.classList.remove('start-btn');
+    startBtn.classList.add('submit-btn');
+    feedback.style.display = 'none';
+    $('questionText').textContent = S.questions[S.qIndex].q;
+  } else {
+    // End interview early
+    finishInterview();
+  }
+}
+
+async function submitAnswer() {
+  const answerInput = $('answerInput');
+  const txt = answerInput.value.trim();
+  if(txt.length < 10) return;
+  
+  $('submitBtn').disabled = true;
+  $('startBtn').disabled = true;
+  $('submitBtn').textContent = 'Analyzing...';
+  
+  let ev = null;
+  try {
+    ev = await apiCall('/api/interview/score','POST',{answers:[{answer:txt, question:S.questions[S.qIndex].q}]});
+    ev = ev ? ev.evaluations[0] : null;
+  }catch(e){}
+  
+  if(!ev){
+    const len=txt.split(' ').length; let score = len>25?88:len>12?65:35;
+    ev = {grade: score>80?'Excellent Response':score>50?'Good Effort':'Too Brief', feedback: score>80?'Great depth and structure in your answer.':score>50?'Good start, try to elaborate more with specifics.':'Your answer is too short to fully evaluate.', score:score};
+  }
+  
+  S.answers.push({score:ev.score});
+  
+  // Show feedback
+  const feedback = $('feedback');
+  feedback.innerHTML = `
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+      <div style="width: 48px; height: 48px; background: ${ev.score>=80?'#10b981':'#f59e0b'}; border-radius: 12px; 
+                  display: flex; align-items: center; justify-content: center;">
+        <span style="font-size: 24px;">${ev.score>=80?'✅':'💡'}</span>
+      </div>
+      <h3 style="margin: 0; font-size: 1.4rem; color: #059669;">AI Feedback</h3>
+    </div>
+    <p style="margin: 0; color: #047857; line-height: 1.6;">
+      <strong>${ev.grade}</strong>: ${ev.feedback}<br><br>
+      Score: ${ev.score}/100
+    </p>
+  `;
+  feedback.style.display = 'block';
+  
+  S.qIndex++;
+  answerInput.value = '';
+  
+  setTimeout(() => {
+    $('submitBtn').textContent = 'Submit Answer';
+    $('startBtn').disabled = false;
+    
+    if (S.qIndex < S.totalQ) {
+      $('questionText').textContent = S.questions[S.qIndex].q;
+      feedback.style.display = 'none';
+      answerInput.focus();
+    } else {
+      $('questionText').textContent = "Interview complete! Great job!";
+      setTimeout(finishInterview, 3000);
+    }
+  }, 4000);
+}
+
+function finishInterview(){
+  let avg = 0;
+  if(S.answers.length > 0) {
+    avg = Math.round(S.answers.reduce((a,c)=>a+c.score,0)/S.answers.length) || 0;
+  }
+  $('final-score').textContent=avg;
+  $('final-badge').textContent=avg>78?'Strongly Hire':avg>55?'Leaning Hire':'Keep Practicing';
+  $('final-rec').textContent=avg>78?'You demonstrated solid technical depth and communication skills. You are ready!':'Review the skill bridge topics and try again to improve your detail.';
+  $('score-modal').style.display = 'flex';
+}
+
+function closeModal(){ $('score-modal').style.display = 'none'; showSection('dashboard'); }
+
+// Storage
+function saveHistory(data){
+  let h=JSON.parse(localStorage.getItem('sz_hist')||'[]');
+  h.unshift(data); if(h.length>10)h.pop();
+  localStorage.setItem('sz_hist',JSON.stringify(h));
+  localStorage.setItem('sz_prof',JSON.stringify({role:data.role, deg:data.degree}));
+}
+function renderDashboard(){
+  const p=JSON.parse(localStorage.getItem('sz_prof'));
+  if(p){
+    $('profile-name').textContent=p.role; $('profile-degree').textContent=p.deg.toUpperCase().replace('_', ' ');
+    $('profile-avatar').textContent=p.role.charAt(0).toUpperCase();
+  }
+  const h=JSON.parse(localStorage.getItem('sz_hist')||'[]');
+  const hc=$('history-container');
+  if(!h.length){ hc.innerHTML='<p class="section-sub">No sessions recorded yet.</p>'; return; }
+  hc.innerHTML=h.map((i,idx)=>`
+    <div class="z-card" style="padding:1.5rem 2rem; margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center; animation: fadeUp 0.4s ease backwards; animation-delay: ${idx*0.1}s">
+      <div>
+        <div style="font-weight:800; font-size:1.1rem; margin-bottom:0.2rem;">${i.role}</div>
+        <div style="color:var(--text-muted); font-size:0.95rem; font-weight:600;">Degree: ${i.degree.replace('_',' ')}</div>
+      </div>
+      <div style="color:var(--text-muted); font-size:0.95rem; font-weight:700; background:var(--bg); padding: 0.4rem 1rem; border-radius: var(--r-pill); border: 1px solid var(--border);">${i.date}</div>
+    </div>
+  `).join('');
+}
+function clearProfile(){ localStorage.clear(); location.reload(); }
+
+// Init
+window.onload=()=>{ renderDashboard(); setTimeout(()=>observer.observe($('hero')), 100); };
+</script>
+</body>
+</html>
